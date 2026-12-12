@@ -17,10 +17,17 @@ No Cloudflare Workers & Pages, importe o repositório e escolha o plano Free. Us
 
 ## Banco e Gemini
 
-1. No projeto gratuito do Supabase, execute `schema.sql` pelo SQL Editor. Em Authentication, crie os usuários de teste e inclua os UUIDs em `public.central_members`. O comando de inclusão é `insert into public.central_members (user_id) values ('UUID_DO_USUARIO') on conflict do nothing;`.
+1. No projeto gratuito do Supabase, execute `schema.sql` pelo SQL Editor. Use `public.central_members` para a equipe operadora da Central. O comando de inclusão é `insert into public.central_members (user_id) values ('UUID_DO_OPERADOR') on conflict do nothing;`.
 2. No Worker, configure `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `CENTRAL_ALLOWED_EMAILS` e o secret `SUPABASE_SERVICE_ROLE_KEY` (chave secreta moderna sb_secret_ do Supabase, usada somente no servidor). O acesso ao painel é restrito aos usuários da equipe.
-3. No Google AI Studio, use uma chave de um projeto com cota gratuita e configure o secret `GEMINI_API_KEY` e a variável `GEMINI_MODEL`. O limite interno é 30 chamadas diárias UTC compartilhadas entre os chats, ações e resposta automática no WhatsApp. Use dados fictícios no ambiente gratuito.
+3. No Google AI Studio, use uma chave de um projeto com cota gratuita e configure o secret `GEMINI_API_KEY` e a variável `GEMINI_MODEL`. A Central mantém essa chave no servidor e a usa para a IA dos seis funcionários. O limite interno do piloto é de 30 chamadas diárias UTC somando os usuários, ações e canais. Use dados fictícios no ambiente gratuito.
 4. Entre em Integrações e cadastre produtos e conteúdo fictício antes dos testes.
+
+## Ativar uma conta de cliente
+
+1. Para uma instalação existente, aplique `005_client_accounts.sql` antes de ativar a opção `CENTRAL_CUSTOMER_ACCOUNTS=true` no Worker. A equipe operadora continua sendo identificada por `CENTRAL_ALLOWED_EMAILS` e `public.central_members`.
+2. Crie a conta em Supabase Authentication e insira seu UUID no SQL Editor com `insert into public.central_client_workspaces (user_id) values ('UUID_DO_CLIENTE') on conflict do nothing;`. Cada conta de cliente tem um espaço individual. Para suspender uma conta, defina `active = false` na linha correspondente.
+3. Com o cadastro ativo, os seis funcionários usam a IA da Central. Cada conta de cliente pode consumir até 12 das 30 chamadas diárias do piloto. A cota inclui chat e geração de texto nas ações externas. O modo de texto revisado usa o texto já aprovado.
+4. A conta Google é opcional e dá acesso aos documentos, planilhas, agenda e rascunhos da própria empresa. Enquanto o app OAuth do Google estiver em teste, inclua a conta Google autorizada em **Test users** no projeto OAuth. Os canais WhatsApp e Telegram do piloto atual são da equipe operadora.
 
 ## Google Workspace com botão de conexão
 
@@ -49,4 +56,4 @@ No Cloudflare Workers & Pages, importe o repositório e escolha o plano Free. Us
 
 Abra `public/index.html` para inspecionar a interface. A prévia usa registros fictícios. As ações de Google e WhatsApp exigem login no Worker configurado. A aba Integrações indica quais credenciais foram cadastradas, e os recibos das ações confirmam cada teste.
 
-O MVP usa um espaço de equipe e um conjunto de credenciais de teste. O Gmail cria rascunhos; o Google Agenda cria eventos sem enviar convites; propostas e campanhas são preparadas para revisão. Se uma operação externa ficar com estado de conferência, verifique o provedor antes de repeti-la para evitar duplicações.
+O Gmail cria rascunhos. O Google Agenda cria eventos sem enviar convites. Propostas e campanhas são preparadas para revisão. Se uma operação externa ficar com estado de conferência, verifique o provedor antes de repeti-la para evitar duplicações.
