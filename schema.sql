@@ -112,3 +112,25 @@ alter table public.central_connections enable row level security;
 revoke all on public.central_connections from anon, authenticated;
 grant select,insert,update on public.central_connections to service_role;
 commit;
+
+begin;
+create table if not exists public.central_telegram_chat (
+  id integer primary key check (id = 1),
+  chat_id text not null check (chat_id ~ '^[1-9][0-9]{0,15}$')
+);
+create table if not exists public.central_telegram (
+  id text primary key,
+  sender text not null,
+  body text not null,
+  received_at timestamptz not null,
+  status text not null check (status in ('pending','review','sending','sent','verify')),
+  reply text,
+  provider_id text
+);
+create index if not exists central_telegram_received_idx on public.central_telegram(received_at desc);
+alter table public.central_telegram_chat enable row level security;
+alter table public.central_telegram enable row level security;
+revoke all on public.central_telegram_chat, public.central_telegram from anon, authenticated;
+grant select,insert on public.central_telegram_chat to service_role;
+grant select,insert,update on public.central_telegram to service_role;
+commit;

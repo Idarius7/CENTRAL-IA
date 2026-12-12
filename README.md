@@ -38,6 +38,13 @@ No Cloudflare Workers & Pages, importe o repositório e escolha o plano Free. Us
 4. Envie uma mensagem fictícia do telefone de teste ao número da Meta, abra Atendimento e clique em **Atualizar caixa**. Responda pelo painel e confirme a chegada no telefone. Encaminhe a conversa para Vendas e confirme que cliente e tarefa foram gravados.
 5. Depois de validar ida e volta, acione `META_AUTO_REPLY=true` para testar respostas automáticas de texto via Gemini. Dúvidas e mídias podem ser tratadas manualmente. O MVP limita cada mensagem recebida a uma resposta externa registrada e não envia modelos ou campanhas pela Meta.
 
+## Telegram para teste de atendimento
+
+1. No Telegram, crie um bot próprio de teste com o [BotFather oficial](https://t.me/BotFather). Guarde o token como secret `TELEGRAM_BOT_TOKEN` no Worker.
+2. Configure os secrets `TELEGRAM_WEBHOOK_SECRET` e `TELEGRAM_PAIR_CODE` com dois valores aleatórios diferentes. Cada valor deve conter de 24 a 64 caracteres e usar apenas letras, números, hífen e sublinhado.
+3. Na Central, entre em **Integrações**, clique em **Preparar bot de teste** e abra o bot pelo link mostrado no painel. No Telegram, clique em **Iniciar** se aparecer. A primeira conversa privada que usar esse link fica vinculada ao piloto. Use o link somente na conta de teste.
+4. Envie uma mensagem fictícia. Abra **Atendimento**, atualize a caixa do Telegram, gere um rascunho com Gemini se desejado e envie a resposta pelo painel. Confira se ela chegou no Telegram. O rascunho usa a mesma cota interna de IA dos outros fluxos.
+
 ## Prévia local
 
 Abra `public/index.html` para inspecionar a interface. A prévia usa registros fictícios. As ações de Google e WhatsApp exigem login no Worker configurado. A aba Integrações indica quais credenciais foram cadastradas, e os recibos das ações confirmam cada teste.
