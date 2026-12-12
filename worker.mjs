@@ -105,7 +105,7 @@ async function settings(env,path,body){
   const key=env.SUPABASE_SERVICE_ROLE_KEY
   const response=await fetch(new URL(path,env.SUPABASE_URL),{
     method:body?'POST':'GET',
-    headers:{Authorization:'Bearer '+key,apikey:key,...(body?{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'}:{})},
+    headers:{apikey:key,...(key.startsWith('sb_secret_')?{}:{Authorization:'Bearer '+key}),...(body?{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'}:{})},
     body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(8000)
   })
   if(!response.ok) throw new ProviderError('O Supabase não pôde salvar ou consultar a conexão OAuth.')
@@ -182,7 +182,7 @@ function serviceRequest(env,path,settings={}){
   const key=env.SUPABASE_SERVICE_ROLE_KEY
   return fetch(new URL(path,env.SUPABASE_URL),{
     method:settings.method??'GET',
-    headers:{apikey:key,Authorization:'Bearer '+key,...(settings.data?{'Content-Type':'application/json'}:{}),...settings.headers},
+    headers:{apikey:key,...(key.startsWith('sb_secret_')?{}:{Authorization:'Bearer '+key}),...(settings.data?{'Content-Type':'application/json'}:{}),...settings.headers},
     body:settings.data?JSON.stringify(settings.data):undefined,
     signal:AbortSignal.timeout(8000)
   })

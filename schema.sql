@@ -85,6 +85,7 @@ alter table public.central_whatsapp enable row level security;
 alter table public.central_operations enable row level security;
 revoke all on public.central_whatsapp, public.central_operations from anon, authenticated;
 grant select,insert,update on public.central_whatsapp, public.central_operations to service_role;
+grant select on public.central_workspace to service_role;
 
 create or replace function public.central_channel_quota()
 returns boolean

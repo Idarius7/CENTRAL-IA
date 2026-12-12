@@ -18,7 +18,7 @@ No Cloudflare Workers & Pages, importe o repositório e escolha o plano Free. Us
 ## Banco e Gemini
 
 1. No projeto gratuito do Supabase, execute `schema.sql` pelo SQL Editor. Em Authentication, crie os usuários de teste e inclua os UUIDs em `public.central_members`. O comando de inclusão é `insert into public.central_members (user_id) values ('UUID_DO_USUARIO') on conflict do nothing;`.
-2. No Worker, configure `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `CENTRAL_ALLOWED_EMAILS` e o secret `SUPABASE_SERVICE_ROLE_KEY` (chave JWT service_role legada, usada somente no servidor). O acesso ao painel é restrito aos usuários da equipe.
+2. No Worker, configure `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `CENTRAL_ALLOWED_EMAILS` e o secret `SUPABASE_SERVICE_ROLE_KEY` (chave secreta moderna sb_secret_ do Supabase, usada somente no servidor). O acesso ao painel é restrito aos usuários da equipe.
 3. No Google AI Studio, use uma chave de um projeto com cota gratuita e configure o secret `GEMINI_API_KEY` e a variável `GEMINI_MODEL`. O limite interno é 30 chamadas diárias UTC compartilhadas entre os chats, ações e resposta automática no WhatsApp. Use dados fictícios no ambiente gratuito.
 4. Entre em Integrações e cadastre produtos e conteúdo fictício antes dos testes.
 
